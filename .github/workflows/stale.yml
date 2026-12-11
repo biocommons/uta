@@ -1,11 +1,14 @@
-# https://github.com/actions/stale
-
 name: 'Close stale issues and PRs'
 on:
   workflow_dispatch:
   schedule:
     - cron: '1 1 * * *'
 
+permissions:
+  contents: read
+  issues: write
+  pull-requests: write
+
 jobs:
   stale:
-    uses: biocommons/.github/.github/workflows/stale.yml@2
+    uses: biocommons/.github/.github/workflows/_stale.yml@3
